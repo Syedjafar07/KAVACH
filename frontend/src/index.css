@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+/* Kavach design tokens. Dark is the console default; light is available from the Theme button. */
+:root {
+  color-scheme: dark;
+  --bg: #070d18;
+  --bg2: #0a1424;
+  --panel: #0e1a2e;
+  --panel2: #13233b;
+  --line: #1e3150;
+  --ink: #e8eef8;
+  --ink2: #9fb2cc;
+  --ink3: #6c819f;
+  --brand: #3b8cff;
+  --brand-soft: rgba(59, 140, 255, 0.14);
+  --glow: rgba(59, 140, 255, 0.35);
+  --high: #ff4d5e;
+  --med: #ffb020;
+  --low: #7f93b0;
+  --good: #2fd48a;
+  --grid: rgba(120, 160, 220, 0.06);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef2f8;
+  --bg2: #e5ebf4;
+  --panel: #ffffff;
+  --panel2: #f2f6fb;
+  --line: #d3dcea;
+  --ink: #0d1b2f;
+  --ink2: #44587a;
+  --ink3: #7186a4;
+  --brand: #1f6fe0;
+  --brand-soft: rgba(31, 111, 224, 0.1);
+  --glow: rgba(31, 111, 224, 0.25);
+  --high: #d6293c;
+  --med: #c77d00;
+  --low: #6a7d99;
+  --good: #109b62;
+  --grid: rgba(20, 60, 120, 0.05);
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-brand: var(--brand);
+  --color-high: var(--high);
+  --color-med: var(--med);
+  --color-low: var(--low);
+  --color-good: var(--good);
+}
+
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@layer base {
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.45; }
+}
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.mono { font-family: var(--font-mono); }
+.label { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink3); font-weight: 600; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 13.5px;
+  border: 1px solid var(--line); background: var(--panel2); color: var(--ink);
+  transition: transform 0.12s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--brand); transform: translateY(-1px); }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 0 0 4px var(--glow); }
+.btn-danger { background: var(--high); border-color: var(--high); color: #fff; }
+.btn-danger:hover:not(:disabled) { box-shadow: 0 0 0 4px rgba(255, 77, 94, 0.3); }
+
+/* Motion: every animation below explains something that just happened. */
+@keyframes slide-in { from { opacity: 0; transform: translateX(-14px); background: var(--brand-soft); } to { opacity: 1; transform: none; background: transparent; } }
+.row-in { animation: slide-in 0.45s ease-out; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 0.4s ease-out both; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 var(--ring-c, var(--glow)); } 100% { box-shadow: 0 0 0 12px transparent; } }
+.pulse { animation: pulse-ring 1.6s ease-out infinite; }
+@keyframes alarm { 0%, 100% { border-color: var(--line); } 50% { border-color: var(--high); box-shadow: 0 0 24px rgba(255, 77, 94, 0.25); } }
+.alarm { animation: alarm 1.3s ease-in-out infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.flow { stroke-dasharray: 6 6; animation: flow 0.9s linear infinite; }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.scanline { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scanline::after { content: ""; position: absolute; left: 0; right: 0; height: 40%; background: linear-gradient(transparent, var(--brand-soft), transparent); animation: scan 3.2s linear infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); animation: splash-out 0.5s ease-in 2.1s forwards; }
+.splash .shield { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 0.9s ease-out 0.1s forwards; }
+.splash .beat { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.6s ease-out 0.9s forwards; }
+.splash .fillshield { opacity: 0; animation: pop 0.5s ease-out 0.8s forwards; }
+.splash .word { opacity: 0; animation: rise 0.6s ease-out 1.2s forwards; }
+.splash .tag { opacity: 0; animation: rise 0.6s ease-out 1.5s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .splash { display: none; }
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
