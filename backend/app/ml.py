@@ -3,7 +3,6 @@
 Isolation Forest is unsupervised. It learns what normal windows look like and flags
 windows that are easy to isolate. The baseline is recorded from normal users browsing
 the demo site (see Attack Lab), so the model is calibrated to that traffic.
-Model setup follows IntelliGuard (MIT License, see THIRD_PARTY_LICENSE_IntelliGuard.txt).
 """
 
 import joblib
